@@ -43,10 +43,9 @@ const ProtectedRoute = ({ children }) => {
             <RotatingTriangles />
         </div>
     }
-    if (!loading) {
-        return <Navigate to="/login" />
-    }
-    return children
+
+    // loading 結束後，才根據 isAuth 決定
+    return isAuth ? children : <Navigate to="/login" />
 }
 
 export default ProtectedRoute
